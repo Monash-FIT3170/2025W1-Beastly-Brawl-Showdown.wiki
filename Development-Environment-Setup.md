@@ -70,6 +70,16 @@ npx meteor
 ```sh
 curl https://install.meteor.com/ | sh
 ```
+
+## 4.0: MongoDB
+### 4.1: Install Extension
+> ID: `mongodb.mongodb-vscode`
+
+### 4.2: Connect
+> Your embedded MongoDB is running in port `3001`.
+1) Open form (Advanced Connection Settings)
+2) Replace with `mongodb://localhost:3001`
+
 # Quick Resources
 - Basic Commands: https://learn.microsoft.com/en-us/windows/wsl/basic-commands
 - Forgot Your Password? https://learn.microsoft.com/en-us/windows/wsl/setup/environment#set-up-your-linux-username-and-password
