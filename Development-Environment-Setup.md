@@ -38,7 +38,9 @@ sudo apt update && sudo apt upgrade
 ```
 ## 2.0: JS Environment
 > NOTE: Ensure that you are within the VM and using the terminal from `username@computername:~$ `
+
 See: https://learn.microsoft.com/en-us/windows/dev-environment/javascript/nodejs-on-wsl#install-nvm-nodejs-and-npm
+
 ### 2.1: Install NVM (Node Version Manager)
 When in WSL download (https://github.com/nvm-sh/nvm?tab=readme-ov-file#install--update-script)
 ```sh
