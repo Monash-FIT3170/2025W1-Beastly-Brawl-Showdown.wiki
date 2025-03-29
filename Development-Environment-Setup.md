@@ -1,8 +1,5 @@
 # Overview
-- dev work done on WSL
-    - using default vm - ubuntu 
-- NVM to manage node installation issues
-- VSCode recommended (up to user preference)
+Development work was carried out on WSL (Windows Subsystem for Linux), utilizing the default virtual machine, Ubuntu. NVM (Node Version Manager) was employed to address Node.js installation issues. Additionally, VSCode was recommended as the preferred editor, although this choice is left to user preference.
 
 # Setup Instructions
 ## WSL
