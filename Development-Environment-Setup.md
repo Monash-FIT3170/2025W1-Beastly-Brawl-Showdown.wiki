@@ -2,15 +2,15 @@
 Development work was carried out on WSL (Windows Subsystem for Linux), utilizing the default virtual machine, Ubuntu. NVM (Node Version Manager) was employed to address Node.js installation issues. Additionally, VSCode was recommended as the preferred editor, although this choice is left to user preference.
 
 # Setup Instructions
-## WSL
+## 1.0: WSL
 Note: skip if on a Linux/iOS system
-### Install WSL
+### 1.1: Install WSL
 Run the following in PowerShell, the default should be Ubuntu (https://learn.microsoft.com/en-us/windows/wsl/install)
 ```powershell
 wsl --install
 ```
 
-### Verify Install
+### 1.2: Verify Install
 Now you should be prompted to create your user details (https://learn.microsoft.com/en-us/windows/wsl/setup/environment)
 Then exit the VM with:
 ```sh
@@ -27,7 +27,7 @@ In a new PowerShell terminal check that WSL is running the right version and sel
 * Ubuntu    Running         2
 ```
 
-### Update Ubuntu
+### 1.3: Update Ubuntu
 Now enter the VM:
 ```powershell
 wsl ~
@@ -35,9 +35,9 @@ wsl ~
 ```sh
 sudo apt update && sudo apt upgrade
 ```
-## JS Environment
+## 2.0: JS Environment
 See: https://learn.microsoft.com/en-us/windows/dev-environment/javascript/nodejs-on-wsl#install-nvm-nodejs-and-npm
-### Install NVM (Node Version Manager)
+### 2.1: Install NVM (Node Version Manager)
 When in WSL download (https://github.com/nvm-sh/nvm?tab=readme-ov-file#install--update-script)
 ```sh
 curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.2/install.sh | bash
@@ -51,12 +51,12 @@ Now check that it installed correctly (https://github.com/nvm-sh/nvm?tab=readme-
 command -v nvm
 ```
 
-### Install NPM
+### 2.2: Install NPM
 Get the stable LTS (22.14.0 as of 23/02/2025)
 ```sh
 nvm install --lts
 ```
-## Meteor
+## 3.0 Meteor
 Install Meteor
 ```sh
 npx meteor
