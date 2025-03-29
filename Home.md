@@ -1,6 +1,6 @@
 # Beastly Brawl Showdown - Wiki Home
 
-[[/placeholder_assets/Small Justaway.png|PLACEHOLDER_IMAGE]]
+[[/placeholder_assets/Justaway.gif|PLACEHOLDER_IMAGE]]
 
 > DESCRIPTION/BLURB HERE
 
