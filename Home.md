@@ -2,7 +2,7 @@
 
 ![PLACEHOLDER_IMAGE](https://github.com/Monash-FIT3170/2025W1-Beastly-Brawl-Showdown/blob/main/wiki-resources/placeholder_icon.png)
 
-![PLACEHOLDER_IMAGE](/placeholder_assets/placeholder_icon.png)
+[[/placeholder_assets/placeholder_icon.png|PLACEHOLDER_IMAGE]]
 
 > DESCRIPTION/BLURB HERE
 
