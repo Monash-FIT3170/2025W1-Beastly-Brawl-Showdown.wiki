@@ -1,6 +1,7 @@
 # Beastly Brawl Showdown - Wiki Home
-[[/wiki-resources/placeholder_image.png]]
+[[/wiki-resources/placeholder_background.png]]
 > DESCRIPTION/BLURB HERE
+[[/wiki-resources/placeholder_icon.png]]
 ## Table of Contents
 1. [Quickstart](https://github.com/Monash-FIT3170/2025W1-Beastly-Brawl-Showdown/wiki/Quickstart)
 2. [Development Environment Setup](https://github.com/Monash-FIT3170/2025W1-Beastly-Brawl-Showdown/wiki/Development-Environment-Setup)
