@@ -1,5 +1,5 @@
 # Beastly Brawl Showdown - Wiki Home
-[[/wiki-resources/placeholder_image.webp|TEMPLATE IMAGE]]
+[[/wiki-resources/placeholder_image.png]]
 > DESCRIPTION/BLURB HERE
 ## Table of Contents
 1. [Quickstart](https://github.com/Monash-FIT3170/2025W1-Beastly-Brawl-Showdown/wiki/Quickstart)
