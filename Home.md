@@ -1,5 +1,5 @@
 # Beastly Brawl Showdown - Wiki Home
-[[/wiki-resources/placeholder_background.png]]
+![PLACEHOLDER IMAGE](/wiki-resources/placeholder_background.png)
 > DESCRIPTION/BLURB HERE
 [[/wiki-resources/placeholder_icon.png]]
 ## Table of Contents
