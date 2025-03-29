@@ -2,6 +2,7 @@
 Development work was carried out on WSL (Windows Subsystem for Linux), utilizing the default virtual machine, Ubuntu. NVM (Node Version Manager) was employed to address Node.js installation issues. Additionally, VSCode was recommended as the preferred editor, although this choice is left to user preference.
 
 # Setup Instructions
+> Links are provided for extra reading
 ## 1.0: WSL
 Note: skip if on a Linux/iOS system
 ### 1.1: Install WSL
@@ -36,6 +37,7 @@ wsl ~
 sudo apt update && sudo apt upgrade
 ```
 ## 2.0: JS Environment
+> NOTE: Ensure that you are within the VM and using the terminal from `username@computername:~$ `
 See: https://learn.microsoft.com/en-us/windows/dev-environment/javascript/nodejs-on-wsl#install-nvm-nodejs-and-npm
 ### 2.1: Install NVM (Node Version Manager)
 When in WSL download (https://github.com/nvm-sh/nvm?tab=readme-ov-file#install--update-script)
