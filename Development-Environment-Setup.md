@@ -13,7 +13,7 @@ wsl --install
 
 ### 1.2: Verify Install
 Enter the VM now
-```sh
+```powershell
 wsl ~
 ```
 Now you should be prompted to create your user details (https://learn.microsoft.com/en-us/windows/wsl/setup/environment)
@@ -51,10 +51,14 @@ When in WSL download (https://github.com/nvm-sh/nvm?tab=readme-ov-file#install--
 ```sh
 curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.2/install.sh | bash
 ```
-Exit the shell now
+Restart the VM
 ```sh
 exit
 ```
+```powershell
+wsl ~
+```
+
 Now check that it installed correctly (https://github.com/nvm-sh/nvm?tab=readme-ov-file#verify-installation)
 ```sh
 command -v nvm
