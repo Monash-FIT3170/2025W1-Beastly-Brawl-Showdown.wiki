@@ -12,7 +12,12 @@ wsl --install
 ```
 
 ### 1.2: Verify Install
+Enter the VM now
+```sh
+wsl~
+```
 Now you should be prompted to create your user details (https://learn.microsoft.com/en-us/windows/wsl/setup/environment)
+
 Then exit the VM with:
 ```sh
 exit
