@@ -524,15 +524,674 @@ Your app should look like this:
 In the next step, we are going to improve the look of your app using CSS with Flexbox.
 
 ## 5.0: Styles 
+### 5.1: CSS
 
+Our user interface up until this point has looked quite ugly. Let's add some basic styling which will serve as the foundation for a more professional looking app.
 
+Replace the content of our `client/main.css` file with the one below, the idea is to have an app bar at the top, and a scrollable content including:
 
+- form to add new tasks;
+- list of tasks.
 
+> `client/main.css`
+```css
+body {
+  font-family: sans-serif;
+  background-color: #315481;
+  background-image: linear-gradient(to bottom, #315481, #918e82 100%);
+  background-attachment: fixed;
 
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
 
+  padding: 0;
+  margin: 0;
 
+  font-size: 14px;
+}
 
+button {
+  font-weight: bold;
+  font-size: 1em;
+  border: none;
+  color: white;
+  box-shadow: 0 3px 3px rgba(34, 25, 25, 0.4);
+  padding: 5px;
+  cursor: pointer;
+}
 
+button:focus {
+  outline: 0;
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+.app-header {
+  flex-grow: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.main {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  overflow: auto;
+  background: white;
+}
+
+.main::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+  background: inherit;
+}
+
+header {
+  background: #d2edf4;
+  background-image: linear-gradient(to bottom, #d0edf5, #e1e5f0 100%);
+  padding: 20px 15px 15px 15px;
+  position: relative;
+  box-shadow: 0 3px 3px rgba(34, 25, 25, 0.4);
+}
+
+.app-bar {
+  display: flex;
+  justify-content: space-between;
+}
+
+.app-bar h1 {
+  font-size: 1.5em;
+  margin: 0;
+  display: inline-block;
+  margin-right: 1em;
+}
+
+.task-form {
+  display: flex;
+  margin: 16px;
+}
+
+.task-form > input {
+  flex-grow: 1;
+  box-sizing: border-box;
+  padding: 10px 6px;
+  background: transparent;
+  border: 1px solid #aaa;
+  width: 100%;
+  font-size: 1em;
+  margin-right: 16px;
+}
+
+.task-form > input:focus {
+  outline: 0;
+}
+
+.task-form > button {
+  min-width: 100px;
+  height: 95%;
+  background-color: #315481;
+}
+
+.tasks {
+  list-style-type: none;
+  padding-inline-start: 0;
+  padding-left: 16px;
+  padding-right: 16px;
+  margin-block-start: 0;
+  margin-block-end: 0;
+}
+
+.tasks > li {
+  display: flex;
+  padding: 16px;
+  border-bottom: #eee solid 1px;
+  align-items: center;
+}
+
+.tasks > li > span {
+  flex-grow: 1;
+}
+
+.tasks > li > button {
+  justify-self: flex-end;
+  background-color: #ff3046;
+}
+```
+
+> If you want to learn more about this stylesheet check this article about [Flexbox](https://css-tricks.com/snippets/css/a-guide-to-flexbox/), and also this free [video tutorial](https://flexbox.io/) about it from [Wes Bos](https://twitter.com/wesbos). Flexbox is an excellent tool to distribute and align elements in your UI.
+
+### 5.2: Applying styles
+Now you need to add some elements around your components. You are going to add a `className` to your main `div` in the `App`, also a `header` element with a few `div`s around your `h1`, and a main `div` around your form and list. Check below how it should be, pay attention to the name of the classes, they need to be the same as in the CSS file:
+
+> `imports/ui/App.jsx`
+```tsx
+  ..
+  return (
+    <div className="app">
+      <header>
+        <div className="app-bar">
+          <div className="app-header">
+            <h1>Welcome to Meteor!</h1>
+          </div>
+        </div>
+      </header>
+      <div className="main">
+        <TaskForm />
+
+        <ul className="tasks">
+          {tasks.map((task) => (
+            <Task
+              key={task._id}
+              task={task}
+              onCheckboxClick={handleToggleChecked}
+              onDeleteClick={handleDelete}
+            />
+          ))}
+        </ul>
+      </div>
+    </div>
+  );
+```
+> In React we use `className` instead of `class` as React uses Javascript to define the UI and `class` is a reserved word in Javascript.
+
+Also, choose a better title for your app, Meteor is amazing but you don't want to see `Welcome to Meteor!` in your app top bar all the time.
+
+You could choose something like:
+
+> `imports/ui/App.jsx`
+```html
+  ..
+  <h1>📝️ To Do List</h1>
+  ..
+```
+
+Your app should look like this:
+
+![alt text](step05-styles.Ce8FOr5H.png)
+
+In the next step, we are going to make this task list more interactive, for example, providing a way to filter tasks.
+
+## 6.0: Filter tasks
+
+In this step, you will filter your tasks by status and show the number of pending tasks.
+### 6.1: `useState`
+
+First, you are going to add a button to show or hide the completed tasks from the list.
+
+The `useState` function from React is the best way to keep the state of this button. It returns an array with two items, where the first element is the value of the state, and the second is a setter function that is how you are going to update your state. You can use array destructuring to get these two back and already declare a variable for them.
+
+Bear in mind that the names used for the constants do not belong to the React API, you can name them whatever you like.
+
+Also, add a `button` below the task form that will display a different text based on the current state.
+
+> `imports/ui/App.jsx`
+```tsx
+import React, { useState } from 'react';
+..
+export const App = () => {
+  const [hideCompleted, setHideCompleted] = useState(false);
+
+  ..
+    <div className="main">
+      <TaskForm />
+       <div className="filter">
+         <button onClick={() => setHideCompleted(!hideCompleted)}>
+           {hideCompleted ? 'Show All' : 'Hide Completed'}
+         </button>
+       </div>
+  ..
+```
+
+You can read more about the `useState` hook [here](https://react.dev/reference/react/useState).
+
+We recommend that you add your hooks always in the top of your components, so it will be easier to avoid some problems, like always running them in the same order.
+
+### 6.2: Button style
+
+You should add some style to your button so it does not look gray and without a good contrast. You can use the styles below as a reference:
+> `client/main.css`
+```css
+.filter {
+  display: flex;
+  justify-content: center;
+}
+
+.filter > button {
+  background-color: #62807e;
+}
+```
+
+### 6.3: Filter Tasks
+
+Now, if the user wants to see only pending tasks you can add a filter to your selector in the Mini Mongo query, you want to get all the tasks that are not `isChecked` true.
+> `imports/ui/App.jsx`
+```tsx
+..
+  const hideCompletedFilter = { isChecked: { $ne: true } };
+
+  const tasks = useTracker(() =>
+    TasksCollection.find(hideCompleted ? hideCompletedFilter : {}, {
+      sort: { createdAt: -1 },
+    }).fetch()
+  );
+..
+```
+
+### 6.5: Pending tasks
+
+Update the App component in order to show the number of pending tasks in the app bar.
+
+You should avoid adding zero to your app bar when there are no pending tasks.
+> `imports/ui/App.jsx`
+```tsx
+..
+  const pendingTasksCount = useTracker(() =>
+    TasksCollection.find(hideCompletedFilter).count()
+  );
+
+  const pendingTasksTitle = `${
+    pendingTasksCount ? ` (${pendingTasksCount})` : ''
+  }`;
+..
+
+    <h1>
+      📝️ To Do List
+      {pendingTasksTitle}
+    </h1>
+..
+```
+You could do both finds in the same `useTracker` and then return an object with both properties but to have a code that is easier to understand, we created two different trackers here.
+
+Your app should look like this:
+
+![alt text](step06-all.ChJaUyYq.png)
+
+![alt text](step06-filtered.Dl0oNOGf.png)
+
+In the next step we are going to include user access in your app.
+
+## 7.0: Adding User Accounts
+### 7.1: Password Authentication
+
+Meteor already comes with a basic authentication and account management system out of the box, so you only need to add the `accounts-password` to enable username and password authentication:
+> `sh`
+```sh
+meteor add accounts-password
+```
+> There are many more authentication methods supported. You can read more about the accounts system [here](https://v3-docs.meteor.com/api/accounts).
+
+We also recommend you to install `bcrypt` node module, otherwise, you are going to see a warning saying that you are using a pure-Javascript implementation of it.
+> `sh`
+```sh
+meteor npm install --save bcrypt
+```
+> You should always use `meteor npm` instead of only `npm` so you always use the `npm` version pinned by Meteor, this helps you to avoid problems due to different versions of npm installing different modules.
+
+### 7.2: Create User Account
+
+Now you can create a default user for our app, we are going to use `meteorite` as username, we just create a new user on server startup if we didn't find it in the database.
+> `server/main.js`
+```ts
+import { Meteor } from 'meteor/meteor';
+import { Accounts } from 'meteor/accounts-base';
+import { TasksCollection } from '/imports/api/TasksCollection';
+
+..
+
+const SEED_USERNAME = 'meteorite';
+const SEED_PASSWORD = 'password';
+
+Meteor.startup(async () => {
+  if (!(await Accounts.findUserByUsername(SEED_USERNAME))) {
+    await Accounts.createUser({
+      username: SEED_USERNAME,
+      password: SEED_PASSWORD,
+    });
+  }
+  ..
+});
+```
+
+You should not see anything different in your app UI yet.
+
+### 7.3: Login Form
+
+You need to provide a way for the users to input the credentials and authenticate, for that we need a form.
+
+We can implement it using `useState` hook. Create a new file called `LoginForm.jsx` and add a form to it. You should `use Meteor.loginWithPassword(username, password);` to authenticate your user with the provided inputs.
+
+> `imports/ui/LoginForm.jsx`
+```tsx
+import { Meteor } from "meteor/meteor";
+import React, { useState } from "react";
+
+export const LoginForm = () => {
+  const [username, setUsername] = useState("");
+  const [password, setPassword] = useState("");
+
+  const submit = (e) => {
+    e.preventDefault();
+
+    Meteor.loginWithPassword(username, password);
+  };
+
+  return (
+    <form onSubmit={submit} className="login-form">
+      <label htmlFor="username">Username</label>
+
+      <input
+        type="text"
+        placeholder="Username"
+        name="username"
+        required
+        onChange={(e) => setUsername(e.target.value)}
+      />
+
+      <label htmlFor="password">Password</label>
+
+      <input
+        type="password"
+        placeholder="Password"
+        name="password"
+        required
+        onChange={(e) => setPassword(e.target.value)}
+      />
+
+      <button type="submit">Log In</button>
+    </form>
+  );
+};
+```
+Ok, now you have a form, let's use it.
+
+### 7.4: Require Authentication
+
+Our app should only allow an authenticated user to access its task management features.
+
+We can accomplish that by returning the `LoginForm` component when we don't have an authenticated user, otherwise we return the form, filter, and list component.
+
+You should first wrap the 3 components (form, filter, and list) in a `<Fragment>`, Fragment is a special component in React that you can use to group components together without affecting your final DOM, it means without affecting your UI as it is not going to introduce other elements in the HTML.
+
+> Read more about Fragments [here](https://react.dev/reference/react/Fragment)
+
+So you can get your authenticated user or `null` from `Meteor.user()`, you should wrap it in a `useTracker` hook for it to be reactive. Then you can return the `Fragment` with Tasks and everything else or `LoginForm` based on the user being present or not in the session.
+
+> `imports/ui/App.jsx`
+```tsx
+import { Meteor } from 'meteor/meteor';
+import React, { useState, Fragment } from 'react';
+import { useTracker } from 'meteor/react-meteor-data';
+import { TasksCollection } from '/imports/api/TasksCollection';
+import { Task } from './Task';
+import { TaskForm } from './TaskForm';
+import { LoginForm } from './LoginForm';
+
+..
+export const App = () => {
+  const user = useTracker(() => Meteor.user());
+
+  ..
+  return (
+      ..
+      <div className="main">
+        {user ? (
+          <Fragment>
+            <TaskForm />
+
+            <div className="filter">
+              <button onClick={() => setHideCompleted(!hideCompleted)}>
+                {hideCompleted ? 'Show All' : 'Hide Completed'}
+              </button>
+            </div>
+
+            <ul className="tasks">
+              {tasks.map(task => (
+                <Task
+                  key={task._id}
+                  task={task}
+                  onCheckboxClick={handleToggleChecked}
+                  onDeleteClick={handleDelete}
+                />
+              ))}
+            </ul>
+          </Fragment>
+        ) : (
+          <LoginForm />
+        )}
+      </div>
+..
+```
+
+### 7.5: Login Form style
+
+Ok, let's style the login form now:
+
+Wrap your pairs of label and input in `div`s so it will easier to control it on CSS. Do the same to the button tag.
+imports/ui/LoginForm.jsx
+```tsx
+<form onSubmit={submit} className="login-form">
+  <div>
+    <label htmlFor="username">Username</label>
+
+    <input
+      type="text"
+      placeholder="Username"
+      name="username"
+      required
+      onChange={(e) => setUsername(e.target.value)}
+    />
+  </div>
+
+  <div>
+    <label htmlFor="password">Password</label>
+
+    <input
+      type="password"
+      placeholder="Password"
+      name="password"
+      required
+      onChange={(e) => setPassword(e.target.value)}
+    />
+  </div>
+
+  <div>
+    <button type="submit">Log In</button>
+  </div>
+</form>
+```
+
+And then update the CSS:
+> 1client/main.css1
+```css
+.login-form {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+
+  justify-content: center;
+  align-items: center;
+}
+
+.login-form > div {
+  margin: 8px;
+}
+
+.login-form > div > label {
+  font-weight: bold;
+}
+
+.login-form > div > input {
+  flex-grow: 1;
+  box-sizing: border-box;
+  padding: 10px 6px;
+  background: transparent;
+  border: 1px solid #aaa;
+  width: 100%;
+  font-size: 1em;
+  margin-right: 16px;
+  margin-top: 4px;
+}
+
+.login-form > div > input:focus {
+  outline: 0;
+}
+
+.login-form > div > button {
+  background-color: #62807e;
+}
+```
+Now your login form should be centralized and beautiful.
+
+### 7.6: Server startup
+
+Every task should have an owner from now on. So go to your database, as you learn before, and remove all the tasks from there:
+> `Mongo DB`
+```js
+db.tasks.remove({});
+```
+Change your `server/main.js` to add the seed tasks using your `meteorite` user as owner.
+
+Make sure you restart the server after this change so `Meteor.startup` block will run again. This is probably going to happen automatically anyway as you are going to make changes in the server side code.
+> `server/main.js`
+```ts
+import { Meteor } from "meteor/meteor";
+import { Accounts } from "meteor/accounts-base";
+import { TasksCollection } from "/imports/api/TasksCollection";
+
+const insertTask = (taskText, user) =>
+  TasksCollection.insertAsync({
+    text: taskText,
+    userId: user._id,
+    createdAt: new Date(),
+  });
+
+const SEED_USERNAME = "meteorite";
+const SEED_PASSWORD = "password";
+
+Meteor.startup(async () => {
+  if (!(await Accounts.findUserByUsername(SEED_USERNAME))) {
+    await Accounts.createUser({
+      username: SEED_USERNAME,
+      password: SEED_PASSWORD,
+    });
+  }
+
+  const user = await Accounts.findUserByUsername(SEED_USERNAME);
+
+  if ((await TasksCollection.find().countAsync()) === 0) {
+    [
+      "First Task",
+      "Second Task",
+      "Third Task",
+      "Fourth Task",
+      "Fifth Task",
+      "Sixth Task",
+      "Seventh Task",
+    ].forEach((taskText) => insertTask(taskText, user));
+  }
+});
+```
+See that we are using a new field called `userId` with our user `_id` field, we are also setting `createdAt` field.
+
+### 7.7: Task owner
+
+First, let's change our publication to publish the tasks only for the currently logged user. This is important for security, as you send only data that belongs to that user.
+> `/imports/api/TasksPublications.js`
+```ts
+Meteor.publish("tasks", function () {
+  const userId = this.userId;
+  if (!userId) {
+    return this.ready();
+  }
+  return TasksCollection.find({ userId });
+});
+```
+Now let's check if we have a `user` before trying to fetch any data:
+> `imports/ui/App.jsx`
+```tsx
+..
+    const tasks = useTracker(() => {
+      if (!user) {
+        return [];
+      }
+
+      return TasksCollection.find(
+        hideCompleted ? hideCompletedFilter : {},
+        {
+          sort: { createdAt: -1 },
+        }
+      ).fetch();
+    });
+
+    const pendingTasksCount = useTracker(() => {
+      if (!user) {
+        return 0;
+      }
+      ..
+    });
+..
+```
+Also, update the `tasks.insert` method to include the field `userId` when creating a new task:
+> `imports/api/tasksMethods.js`
+```ts
+..
+Meteor.methods({
+  "tasks.insert"(doc) {
+    return TasksCollection.insertAsync({
+      ...doc,
+      userId: this.userId,
+    });
+  },
+..
+```
+
+### 7.8: Log out
+
+We also can better organize our tasks by showing the username of the owner below our app bar. You can include a new `div` right after our `Fragment` start `tag`.
+
+On this, you can add an `onClick` handler to logout the user as well. It is very straightforward, just call `Meteor.logout()` on it.
+> `imports/ui/App.jsx`
+```tsx
+..
+  const logout = () => Meteor.logout();
+
+  return (
+..
+    <Fragment>
+      <div className="user" onClick={logout}>
+        {user.username} 🚪
+      </div>
+..
+```
+Remember to style your username as well.
+> `client/main.css`
+```css
+.user {
+  display: flex;
+
+  align-self: flex-end;
+
+  margin: 8px 16px 0;
+  font-weight: bold;
+  cursor: pointer;
+}
+```
+Phew! You have done quite a lot in this step. Authenticated the user, set the user in the tasks, and provided a way for the user to log out.
+
+Your app should look like this:
+
+![alt text](step07-login.CPiNk9zx.png)![alt text](step07-logout.CwspMU0d.png)
+
+## Completion!
+Congratulations on completing this tutorial! You should now know the basics on how to use *React* and *Meteor* together. Make sure to complete the tutorial below as well.
 
 
 
