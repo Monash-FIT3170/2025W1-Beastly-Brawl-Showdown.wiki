@@ -1193,32 +1193,11 @@ Your app should look like this:
 ## Completion!
 Congratulations on completing this tutorial! You should now know the basics on how to use *React* and *Meteor* together. Make sure to complete the tutorial below as well.
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 # Using Git
 Proper usage of Git is required and will be enforced. To ensure compliance, complete the following.
-
+> EDIT THIS AS NEEDED
 ---
-
+> ENSURE STYLING IS SAME AS ABOVE
 ## 1.0: STEP 1
 ## 2.0: STEP 2
 ## 3.0: STEP 3..
