@@ -82,10 +82,12 @@ curl https://install.meteor.com/ | sh
 
 ## 4.0: MongoDB
 ### 4.1: Install Extension
-> ID: `mongodb.mongodb-vscode`
+Install the extension in your editor of choice
+- VSCode ID: `mongodb.mongodb-vscode`
 
 ### 4.2: Connect
-> Your embedded MongoDB is running in port `3001`.
+Your embedded MongoDB is running in port `3001`.
+> Note: you may not be able to do this untill the project is partially done.
 1) Open form (Advanced Connection Settings)
 2) Replace with `mongodb://localhost:3001`
 
