@@ -526,8 +526,8 @@ Your app should look like this:
 You can remove tasks with just a few lines of code.
 
 First, add a button after text in your Task component and receive a callback function.
-> 1imports/ui/Task.jsx1
-```
+> `imports/ui/Task.jsx`
+```tsx
 import React from 'react';
 
 export const Task = ({ task, onCheckboxClick, onDeleteClick }) => {
@@ -541,7 +541,7 @@ Now add the removal logic in the App, you need to have a function to delete the 
 
 For that, let's create a new method called tasks.delete:
 > `imports/api/tasksMethods.js`
-```
+```ts
 import { Meteor } from "meteor/meteor";
 import { TasksCollection } from "./TasksCollection";
 
@@ -554,7 +554,7 @@ Meteor.methods({
 ```
 Then, let's call this method inside a handleDelete function:
 > `imports/ui/App.jsx`
-```
+```tsx
 export const App = () => {
   ..
   const handleDelete = ({ _id }) =>
