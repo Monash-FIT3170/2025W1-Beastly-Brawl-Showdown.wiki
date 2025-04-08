@@ -25,7 +25,7 @@ exit
 
 In a new PowerShell terminal check that WSL is running the right version and selecting the correct VM(https://learn.microsoft.com/en-us/windows/wsl/install#check-which-version-of-wsl-you-are-running):
 ```powershell
-> wsl -l -v
+wsl -l -v
 ```
 
 ``` powershell
