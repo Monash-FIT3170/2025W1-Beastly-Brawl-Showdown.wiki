@@ -521,6 +521,60 @@ Your app should look like this:
 
 ![alt text](step04-checkbox.MNhjPnRx.png)
 
+### 4.3: Remove tasks
+
+You can remove tasks with just a few lines of code.
+
+First, add a button after text in your Task component and receive a callback function.
+> 1imports/ui/Task.jsx1
+```
+import React from 'react';
+
+export const Task = ({ task, onCheckboxClick, onDeleteClick }) => {
+  return (
+..
+      <span>{task.text}</span>
+      <button onClick={ () => onDeleteClick(task) }>&times;</button>
+..
+```
+Now add the removal logic in the App, you need to have a function to delete the task and provide this function in your callback property in the Task component.
+
+For that, let's create a new method called tasks.delete:
+> `imports/api/tasksMethods.js`
+```
+import { Meteor } from "meteor/meteor";
+import { TasksCollection } from "./TasksCollection";
+
+Meteor.methods({
+  ..
+  "tasks.delete"({ _id }) {
+    return TasksCollection.removeAsync(_id);
+  },
+});
+```
+Then, let's call this method inside a handleDelete function:
+> `imports/ui/App.jsx`
+```
+export const App = () => {
+  ..
+  const handleDelete = ({ _id }) =>
+    Meteor.callAsync("tasks.delete", { _id });
+  ..
+  <ul>
+    { tasks.map(task => <Task
+      key={ task._id }
+      task={ task }
+      onCheckboxClick={handleToggleChecked}
+      onDeleteClick={handleDelete} 
+    />) }
+  </ul>
+  ..
+}
+```
+Your app should look like this:
+
+![alt text](step04-delete-button.DABEIBid.png)
+
 In the next step, we are going to improve the look of your app using CSS with Flexbox.
 
 ## 5.0: Styles 
