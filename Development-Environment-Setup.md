@@ -91,14 +91,14 @@ Your embedded MongoDB is running in port `3001`.
 1) Open form (Advanced Connection Settings)
 2) Replace with `mongodb://localhost:3001`
 
-# Quick Resources
-- Basic Commands: https://learn.microsoft.com/en-us/windows/wsl/basic-commands
-- Forgot Your Password? https://learn.microsoft.com/en-us/windows/wsl/setup/environment#set-up-your-linux-username-and-password
-- Open VSCode in WSL `code .`
-
 ## 5.0: Git
 ### 5.1: Install Git
 ### 5.2: Clone Git Repository
 ### 5.3: Configure Git
 ### 5.4: Create Personal Access Token
 ### 5.5 Test Push
+
+# Quick Resources
+- Basic Commands: https://learn.microsoft.com/en-us/windows/wsl/basic-commands
+- Forgot Your Password? https://learn.microsoft.com/en-us/windows/wsl/setup/environment#set-up-your-linux-username-and-password
+- Open VSCode in WSL `code .`
