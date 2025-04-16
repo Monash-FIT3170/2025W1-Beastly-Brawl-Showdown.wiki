@@ -100,6 +100,5 @@ Your embedded MongoDB is running in port `3001`.
 ### 5.1: Install Git
 ### 5.2: Clone Git Repository
 ### 5.3: Configure Git
-### 5.4: Generate SSH Key
-### 5.5 Add SSH Key to Github
-### 5.6 Test Push
+### 5.4: Create Personal Access Token
+### 5.5 Test Push
