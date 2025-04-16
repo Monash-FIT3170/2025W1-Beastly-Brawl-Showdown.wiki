@@ -1250,6 +1250,8 @@ Congratulations on completing this tutorial! You should now know the basics on h
 # Using Git
 Proper usage of Git is required and will be enforced. To ensure compliance, complete the following.
 > EDIT THIS AS NEEDED
+## Branches
+![Git Branches Overview](image.png)
 ---
 > ENSURE STYLING IS SAME AS ABOVE
 ## 1.0: STEP 1
