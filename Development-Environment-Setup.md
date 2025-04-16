@@ -93,10 +93,19 @@ Your embedded MongoDB is running in port `3001`.
 
 ## 5.0: Git
 ### 5.1: Install Git
+```powershell
+sudo apt update && sudo apt upgrade
+```
+```powershell
+sudo apt install git
+```
 ### 5.2: Clone Git Repository
 ### 5.3: Configure Git
 ### 5.4: Create Personal Access Token
 ### 5.5 Test Push
+```powershell
+git push --dry-run
+```
 
 # Quick Resources
 - Basic Commands: https://learn.microsoft.com/en-us/windows/wsl/basic-commands
