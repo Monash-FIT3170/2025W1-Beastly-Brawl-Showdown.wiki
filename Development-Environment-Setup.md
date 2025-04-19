@@ -100,12 +100,27 @@ sudo apt update && sudo apt upgrade
 sudo apt install git
 ```
 ### 5.2: Clone Git Repository
+git clone https://github.com/Monash-FIT3170/2025W1-Beastly-Brawl-Showdown.git
 ### 5.3: Configure Git
+cd 2025W1-Beastly-Brawl-Showdown/
+git config --local user.name "Your Name"
+git config --local user.email "you@example.com"
 ### 5.4: Create Personal Access Token
+Log into github
+Open https://github.com/settings/tokens
+Generate a new token (classic)
+Add a token name
+Under Expiration, choose "No expiration"
+Under Scopes, select Repo
+Click "Generate token"
+COPY AND SAVE THIS TOKEN IMMEDIATELY, AS YOU'LL ONLY BE ABLE TO VIEW THIS ONCE
+Open
 ### 5.5 Test Push
 ```powershell
 git push --dry-run
 ```
+When it asks for a username, enter your Github username
+When it asks for a password, enter the Personal Access Token that you saved earlier
 
 # Quick Resources
 - Basic Commands: https://learn.microsoft.com/en-us/windows/wsl/basic-commands
