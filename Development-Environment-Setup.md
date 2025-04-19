@@ -131,13 +131,13 @@ To authenticate with GitHub via HTTPS, you must use a Personal Access Token inst
 > **Important:** Copy and securely save your token immediately after generating it. You won't be able to view it again.
 
 ### 5.5 Test your push access
-Perform a dry run of a `git push` command to verify that authentication is working correctly:
+Perform a dry run of a `git push` command to verify that everything is working correctly:
 ```sh
 git push --dry-run
 ```
 When prompted:
-- Username -> enter your Github username
-- Password -> enter the Personal Access Token generated earlier
+- Username: enter your Github username
+- Password: enter the Personal Access Token generated earlier
 If authentication succeeds, the dry run will simulate a push without transferring any data.
 
 # Quick Resources
