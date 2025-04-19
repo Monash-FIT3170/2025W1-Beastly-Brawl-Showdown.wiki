@@ -110,23 +110,24 @@ cd 2025W1-Beastly-Brawl-Showdown/
 ```sh
 git config --local user.name "Your Name"
 git config --local user.email "you@example.com"
+git config --global credential.helper store
 ```
 ### 5.4: Create Personal Access Token
-Log into github
-Open https://github.com/settings/tokens
-Generate a new token (classic)
-Add a token name
-Under Expiration, choose "No expiration"
-Under Scopes, select Repo
-Click "Generate token"
-**COPY AND SAVE THIS TOKEN IMMEDIATELY, AS YOU'LL ONLY BE ABLE TO VIEW THIS ONCE**
-Open
+1) Log into github<br>
+2) Open https://github.com/settings/tokens<br>
+3) Generate a new token (classic)<br>
+4) Add a token name<br>
+5) Under Expiration, choose "No expiration"<br>
+6) Under Scopes, select Repo<br>
+7) Click "Generate token"<br>
+> **Copy and save this token somewhere, as you will not be able to use this token again otherwise**
+
 ### 5.5 Test Push
 ```sh
 git push --dry-run
 ```
 When it asks for a username, enter your Github username
-When it asks for a password, enter the Personal Access Token that you saved earlier
+When it asks for a password, enter the Personal Access Token that was previously saved
 
 # Quick Resources
 - Basic Commands: https://learn.microsoft.com/en-us/windows/wsl/basic-commands
