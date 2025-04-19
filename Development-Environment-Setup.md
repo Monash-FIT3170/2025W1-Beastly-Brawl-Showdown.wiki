@@ -93,6 +93,7 @@ Your embedded MongoDB is running in port `3001`.
 
 ## 5.0: Git
 ### 5.1: Install Git
+Update your system and install Git in your WSL environment:
 ```sh
 sudo apt update && sudo apt upgrade
 ```
@@ -100,34 +101,44 @@ sudo apt update && sudo apt upgrade
 sudo apt install git
 ```
 ### 5.2: Clone Git Repository
+Clone the existing remote repository to your local machine using HTTPS:
 ```sh
 git clone https://github.com/Monash-FIT3170/2025W1-Beastly-Brawl-Showdown.git
 ```
+Navigate into the project directory:
 ```sh
 cd 2025W1-Beastly-Brawl-Showdown/
 ```
 ### 5.3: Configure Git
+Set your local Git configuration for this repository, including your name and email, which will be associated with your commits.
 ```sh
 git config --local user.name "Your Name"
 git config --local user.email "you@example.com"
+```
+Configure Git to store credentials for HTTPS authentication:
+```sh
 git config --global credential.helper store
 ```
 ### 5.4: Create Personal Access Token
-1) Log into github<br>
-2) Open https://github.com/settings/tokens<br>
-3) Generate a new token (classic)<br>
-4) Add a token name<br>
-5) Under Expiration, choose "No expiration"<br>
-6) Under Scopes, select Repo<br>
-7) Click "Generate token"<br>
-> **Copy and save this token somewhere, as you will not be able to use this token again otherwise**
+To authenticate with GitHub via HTTPS, you must use a Personal Access Token instead of your GitHub password.
+1) Log into your GitHub account.
+2) Open https://github.com/settings/tokens
+3) Click **"Generate new token (classic)"**.
+4) Add a descriptive token name (e.g. "_BeastlyBrawlToken_")
+5) Set **Expiration** to **"No expiration"**
+6) Under **Scopes**, check the box for `repo`
+7) Click **"Generate token"**.
+> **Important:** Copy and securely save your token immediately after generating it. You won't be able to view it again.
 
-### 5.5 Test Push
+### 5.5 Test your push access
+Perform a dry run of a `git push` command to verify that authentication is working correctly:
 ```sh
 git push --dry-run
 ```
-When it asks for a username, enter your Github username
-When it asks for a password, enter the Personal Access Token that was previously saved
+When prompted:
+- Username -> enter your Github username
+- Password -> enter the Personal Access Token generated earlier
+If authentication succeeds, the dry run will simulate a push without transferring any data.
 
 # Quick Resources
 - Basic Commands: https://learn.microsoft.com/en-us/windows/wsl/basic-commands
