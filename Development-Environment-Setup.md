@@ -144,3 +144,4 @@ If authentication succeeds, the dry run will simulate a push without transferrin
 - Basic Commands: https://learn.microsoft.com/en-us/windows/wsl/basic-commands
 - Forgot Your Password? https://learn.microsoft.com/en-us/windows/wsl/setup/environment#set-up-your-linux-username-and-password
 - Open VSCode in WSL `code .`
+- Install all dependencies marked in `package.json`: `meteor npm install`
