@@ -140,6 +140,12 @@ When prompted:
 - Password: enter the Personal Access Token generated earlier
 If authentication succeeds, the dry run will simulate a push without transferring any data.
 
+## 6.0: Docker
+simple docker tutorial that gets people comfortable with the absolute basics of docker
+- everything required to code in a container with a complete dev environment
+- includes source code and all dependencies
+- install on wsl
+
 # Quick Resources
 - Basic Commands: https://learn.microsoft.com/en-us/windows/wsl/basic-commands
 - Forgot Your Password? https://learn.microsoft.com/en-us/windows/wsl/setup/environment#set-up-your-linux-username-and-password
