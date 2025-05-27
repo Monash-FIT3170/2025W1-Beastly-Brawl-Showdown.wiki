@@ -151,3 +151,29 @@ simple docker tutorial that gets people comfortable with the absolute basics of 
 - Forgot Your Password? https://learn.microsoft.com/en-us/windows/wsl/setup/environment#set-up-your-linux-username-and-password
 - Open VSCode in WSL `code .`
 - Install all dependencies marked in `package.json`: `meteor npm install`
+
+
+SETUP FOR NEW RUNNING ENVIRONMENT:
+cd to cd code/beastly-brawl-showdown
+Follow all steps [from this website](https://www.mongodb.com/docs/manual/tutorial/install-mongodb-on-ubuntu/) in the "Install MongoDB Community Edition" tab from step 1- 4
+[Download typescript and ts-node](https://typestrong.org/ts-node/docs/installation/) if you haven't already
+
+IF YOU ARE GETTING THIS ERROR:
+image
+cd code/beastly-brawl-showdown
+meteor npm install
+
+IF YOU ARE STILL GETTING ERRORS
+cd code/beastly-brawl (if not already)
+npm install *INSERT PACKAGE HERE* (express, socket.io, whatever you are missing)
+
+In one terminal, run:
+cd code
+sh start_db.sh
+and to start the server
+cd code/game-server-v2
+ts-node main.ts
+
+in another terminal
+cd to code/beastly-brawl-showdown
+sh run.sh to run the application
