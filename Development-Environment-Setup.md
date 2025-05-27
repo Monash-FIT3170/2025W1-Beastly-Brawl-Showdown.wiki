@@ -153,18 +153,26 @@ simple docker tutorial that gets people comfortable with the absolute basics of 
 - Install all dependencies marked in `package.json`: `meteor npm install`
 
 
-SETUP FOR NEW RUNNING ENVIRONMENT:
+## SETUP FOR NEW RUNNING ENVIRONMENT:
+
 cd to cd code/beastly-brawl-showdown
+
 Follow all steps [from this website](https://www.mongodb.com/docs/manual/tutorial/install-mongodb-on-ubuntu/) in the "Install MongoDB Community Edition" tab from step 1- 4
+
 [Download typescript and ts-node](https://typestrong.org/ts-node/docs/installation/) if you haven't already
 
-IF YOU ARE GETTING THIS ERROR:
-image
+**IF YOU ARE GETTING THIS ERROR:**
+
+![image](https://github.com/user-attachments/assets/1b18d60f-b409-4329-943d-5e9b546dfd0d)
+
 cd code/beastly-brawl-showdown
+
 meteor npm install
 
-IF YOU ARE STILL GETTING ERRORS
+**IF YOU ARE STILL GETTING ERRORS**
+
 cd code/beastly-brawl (if not already)
+
 npm install *INSERT PACKAGE HERE* (express, socket.io, whatever you are missing)
 
 In one terminal, run:
