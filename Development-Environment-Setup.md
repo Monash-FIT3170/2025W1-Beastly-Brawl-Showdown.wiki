@@ -154,7 +154,7 @@ sudo apt update
 ```sh
 sudo apt install docker.io -y
 ```
-### ## 6.1: Starting Docker
+### 6.2: Starting Docker
 Once Docker is installed, start it
 ```sh
 ## Enable Docker to start as a service
@@ -170,7 +170,7 @@ sudo usermod -aG docker $USER
 ## Apply the new group without logging out
 newgrp docker
 ```
-
+### 6.3: Additional Docker setup
 (OPTIONAL) The following commands allow for the Docker service to be started automatically when wsl is launched
 ```sh
 nano ~/.bashrc
@@ -183,13 +183,13 @@ if ! pgrep -x "dockerd" > /dev/null; then
   sudo service docker start > /dev/null
 fi
 ```
-### 6.3: Verifying installation + useful commands
+### 6.4: Verifying installation + useful commands
 Time to test if your Docker installation works by running a test image
 ```sh
 docker run hello-world
 ```
 
-## 6.4: Dev Containers
+### 6.5: Dev Containers
 Dev containers improve the usability of Docker as the entire environment required for coding is packaged together. This includes source code, packages and even extensions for editors like VSCode, providing a standardised development environment for every developer.
 
 >At the time of this tutorial, a Dev Container tutorial is in the works, but has so far been unsuccessful.
