@@ -191,15 +191,45 @@ docker run hello-world
 
 ### Mac instructions:
 Install the following:
-
-- [Docker Desktop for Apple Silicon](https://www.docker.com/products/docker-desktop)
 - [Visual Studio Code](https://code.visualstudio.com/)
 - [Homebrew](https://brew.sh) (optional for package management)
 
-Verify Docker works:
+### Installing Docker
+Download [Docker Desktop for Apple Silicon](https://www.docker.com/products/docker-desktop)
+**Make sure you are downloading the right version please, only M1-M4 chips are Apple Silicon**
+1. Once downloaded, double-click the `.dmg` file.
+2. Drag the Docker icon into the `Applications` folder.
+3. Launch Docker Desktop from Spotlight (`Cmd + Space`, type `Docker`).
+4. When prompted, **authorize Docker with your system password** (it requires privileged access).
 
+> You may be prompted to install the **Rosetta** emulator. Accept if you're using any Intel-based tools, though Docker will run natively.
+> Docker will show a **“Docker is starting…”** message. Wait until it says **“Docker is running”** in the menu bar whale icon.
+
+### Verify Docker works:
 ```bash
 docker run --rm hello-world
+```
+
+### Installing Homebrew
+Run the following in terminal:
+```bash
+xcode-select --install
+```
+
+Install Homebrew
+```bash
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+```
+
+Add Homebrew to terminal
+```bash
+echo 'eval "$(/opt/homebrew/bin/brew shellenv)"' >> ~/.zprofile
+eval "$(/opt/homebrew/bin/brew shellenv)"
+```
+
+Checking Homebrew installed correctly:
+```bash
+brew --version
 ```
 
 ### 6.5: Dev Containers
