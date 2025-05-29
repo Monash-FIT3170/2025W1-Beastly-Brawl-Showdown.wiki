@@ -189,6 +189,19 @@ Time to test if your Docker installation works by running a test image
 docker run hello-world
 ```
 
+### Mac instructions:
+Install the following:
+
+- [Docker Desktop for Apple Silicon](https://www.docker.com/products/docker-desktop)
+- [Visual Studio Code](https://code.visualstudio.com/)
+- [Homebrew](https://brew.sh) (optional for package management)
+
+Verify Docker works:
+
+```bash
+docker run --rm hello-world
+```
+
 ### 6.5: Dev Containers
 Dev containers improve the usability of Docker as the entire environment required for coding is packaged together. This includes source code, packages and even extensions for editors like VSCode, providing a standardised development environment for every developer.
 
