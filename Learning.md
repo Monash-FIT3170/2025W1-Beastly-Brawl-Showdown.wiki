@@ -1247,8 +1247,10 @@ Your app should look like this:
 ## Completion!
 Congratulations on completing this tutorial! You should now know the basics on how to use *React* and *Meteor* together. Make sure to complete the tutorial below as well.
 
-#Docker
-In WSL2 terminal
+# Docker
+This tutorial sets up a Typescript project and builds it in Docker
+
+### In WSL2 terminal
 ```sh
 mkdir ts-app && cd ts-app
 npm init -y
@@ -1256,17 +1258,20 @@ npm install typescript ts-node --save-dev
 cd /home/<path>/ts-app
 tsc --init
 ```
-create src.index.ts
+### Create src/index.ts file for the container to run
 ```ts
 console.log("Hello from TypeScript!");
 ```
-update package.json
+### Update package.json to include new file
 ```json
 "scripts": {
   "dev": "ts-node src/index.ts"
 }
 ```
-writing dockerfile
+
+
+### Writing `Dockerfile`
+A set of instrutions used by Docker to build the container
 ```dockerfile
 # Dockerfile
 
@@ -1287,14 +1292,16 @@ COPY . .
 # Default command
 CMD ["npm", "run", "dev"]
 ```
-create dockerignore
-```
+### Create `.dockerignore` file
+This file is used to exclude files and folders from being sent to the Docker daemon when building an image using a Dockerfile
+``` dockerignore
 node_modules
 dist
 *.log
 ```
 
-create docker-compose.yml for wsl + file mounting
+### Create `docker-compose.yml` for WSL + file mounting
+A file used to configure and launch Docker containers easily
 ```yaml
 version: '3.9'
 
@@ -1307,18 +1314,18 @@ services:
     working_dir: /app
     command: npm run dev
     ports:
-      - "3000:3000" # connect to localhost
+      - "3000:3000" # allows to connect to localhost
 ```
- The key is volumes: - .:/app which binds your WSL folder to the container.
+> `volumes: - .:/app` binds your WSL folder to the container, meaning that any changes made to the code within the container get saved locally too.
 
-run app
+### Build docker container to run app using the docker-compose file created earlier
 ```sh
 docker-compose up --build
 ```
 
-dev container: contains everything a developer needs to code
+## Dev container: contains everything a developer needs to code
 Gives a consistent and reproducible development environment regardless of host OS
-TO BE GIVEN AT A LATER DATE
+>TO BE GIVEN AT A LATER DATE
 
 
 # Using Git
