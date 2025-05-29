@@ -141,42 +141,58 @@ When prompted:
 If authentication succeeds, the dry run will simulate a push without transferring any data.
 
 ## 6.0: Docker
-simple docker tutorial that gets people comfortable with the absolute basics of docker
-- everything required to code in a container with a complete dev environment
-- includes source code and all dependencies
-- install on wsl
-Installing without Docker desktop, as in initial testing it caused WSL to crash repeatedly
+A simple docker tutorial that gets people comfortable with the absolute basics of Docker and its commands. Docker Images are a blueprint for making an application, whilst Docker Containers are a running instance of a Docker Image. Docker containers run the same way on any operating system and are more lightweight than a Virtual Machine, making them incredibly portable and sandboxed. Multiple Docker containers can be run simultaneously without impacting each other.
+ 
+### 6.1 Installing Docker
+First make sure that your WSL system is up to date, then install Docker.
+>This tutorial will be installing Docker without Docker desktop, as in initial testing it caused WSL to crash repeatedly
 ```sh
 # Update package info
 sudo apt update
 
 # Install Docker
+```sh
 sudo apt install docker.io -y
-
-# Enable Docker to start as a service
+```
+### ## 6.1: Starting Docker
+Once Docker is installed, start it
+```sh
+## Enable Docker to start as a service
 sudo service docker start
 ```
+
+Currently, sudo is required every time a Docker command is run
+The following commands can be run to bypass this
 ```sh
 # Add your user to the docker group
 sudo usermod -aG docker $USER
 
-# Apply the new group without logging out
+## Apply the new group without logging out
 newgrp docker
 ```
+
+(OPTIONAL) The following commands allow for the Docker service to be started automatically when wsl is launched
 ```sh
-nano ~/.bashrc     # if you use bash
+nano ~/.bashrc
+```
+Insert the following code at the bottom of the file:
+```bash
 # Start Docker daemon if not running
 if ! pgrep -x "dockerd" > /dev/null; then
   echo "Starting Docker..."
   sudo service docker start > /dev/null
 fi
-# add to bottom of file
 ```
-
+### 6.3: Verifying installation + useful commands
+Time to test if your Docker installation works by running a test image
 ```sh
 docker run hello-world
 ```
 
+## 6.4: Dev Containers
+Dev containers improve the usability of Docker as the entire environment required for coding is packaged together. This includes source code, packages and even extensions for editors like VSCode, providing a standardised development environment for every developer.
+
+>At the time of this tutorial, a Dev Container tutorial is in the works, but has so far been unsuccessful.
 
 # Quick Resources
 - Basic Commands: https://learn.microsoft.com/en-us/windows/wsl/basic-commands
@@ -185,7 +201,7 @@ docker run hello-world
 - Install all dependencies marked in `package.json`: `meteor npm install`
 
 
-## SETUP FOR NEW RUNNING ENVIRONMENT:
+# SETUP FOR NEW RUNNING ENVIRONMENT:
 
 cd to cd code/beastly-brawl-showdown
 
