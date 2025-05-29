@@ -1247,6 +1247,80 @@ Your app should look like this:
 ## Completion!
 Congratulations on completing this tutorial! You should now know the basics on how to use *React* and *Meteor* together. Make sure to complete the tutorial below as well.
 
+#Docker
+In WSL2 terminal
+```sh
+mkdir ts-app && cd ts-app
+npm init -y
+npm install typescript ts-node --save-dev
+cd /home/<path>/ts-app
+tsc --init
+```
+create src.index.ts
+```ts
+console.log("Hello from TypeScript!");
+```
+update package.json
+```json
+"scripts": {
+  "dev": "ts-node src/index.ts"
+}
+```
+writing dockerfile
+```dockerfile
+# Dockerfile
+
+FROM node:18-alpine
+
+# Create app directory
+WORKDIR /app
+
+# Copy only package files initially (for caching)
+COPY package*.json ./
+
+# Install dependencies
+RUN npm install
+
+# Copy the rest of the source code
+COPY . .
+
+# Default command
+CMD ["npm", "run", "dev"]
+```
+create dockerignore
+```
+node_modules
+dist
+*.log
+```
+
+create docker-compose.yml for wsl + file mounting
+```yaml
+version: '3.9'
+
+services:
+  app:
+    build: .
+    volumes:
+      - .:/app
+      - /app/node_modules    # creating new container node_modules avoids conflicts with local modules
+    working_dir: /app
+    command: npm run dev
+    ports:
+      - "3000:3000" # connect to localhost
+```
+ The key is volumes: - .:/app which binds your WSL folder to the container.
+
+run app
+```sh
+docker-compose up --build
+```
+
+dev container: contains everything a developer needs to code
+Gives a consistent and reproducible development environment regardless of host OS
+TO BE GIVEN AT A LATER DATE
+
+
 # Using Git
 Proper usage of Git is required and will be enforced. To ensure compliance, complete the following.
 > EDIT THIS AS NEEDED
