@@ -145,6 +145,7 @@ simple docker tutorial that gets people comfortable with the absolute basics of 
 - everything required to code in a container with a complete dev environment
 - includes source code and all dependencies
 - install on wsl
+Installing without Docker desktop, as in initial testing it caused WSL to crash repeatedly
 ```sh
 # Update package info
 sudo apt update
