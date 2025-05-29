@@ -145,6 +145,37 @@ simple docker tutorial that gets people comfortable with the absolute basics of 
 - everything required to code in a container with a complete dev environment
 - includes source code and all dependencies
 - install on wsl
+```sh
+# Update package info
+sudo apt update
+
+# Install Docker
+sudo apt install docker.io -y
+
+# Enable Docker to start as a service
+sudo service docker start
+```
+```sh
+# Add your user to the docker group
+sudo usermod -aG docker $USER
+
+# Apply the new group without logging out
+newgrp docker
+```
+```sh
+nano ~/.bashrc     # if you use bash
+# Start Docker daemon if not running
+if ! pgrep -x "dockerd" > /dev/null; then
+  echo "Starting Docker..."
+  sudo service docker start > /dev/null
+fi
+# add to bottom of file
+```
+
+```sh
+docker run hello-world
+```
+
 
 # Quick Resources
 - Basic Commands: https://learn.microsoft.com/en-us/windows/wsl/basic-commands
