@@ -1335,7 +1335,8 @@ Gives a consistent and reproducible development environment regardless of host O
 Create a new TypeScript project:
 
 ```bash
-mkdir ts-docker-app && cd ts-docker-app
+mkdir ts-docker-app 
+cd ts-docker-app
 npm init -y
 npm install typescript ts-node-dev @types/node --save-dev
 tsc --init
