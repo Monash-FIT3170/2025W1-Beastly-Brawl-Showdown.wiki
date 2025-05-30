@@ -288,7 +288,7 @@ Follow all steps [from this website](https://www.mongodb.com/docs/manual/tutoria
 
 **IF YOU ARE GETTING THIS ERROR:**
 
-![image](https://github.com/user-attachments/assets/1b18d60f-b409-4329-943d-5e9b546dfd0d)
+![image](https://github.com/user-attachments/assets/9bd2d946-0071-4b67-bd97-cefbf74fde51)
 
 cd code/beastly-brawl-showdown
 
