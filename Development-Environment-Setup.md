@@ -88,7 +88,9 @@ Install the extension in your editor of choice
 ### 4.2: Install DB Locally
 > Adapted from: https://www.mongodb.com/docs/manual/tutorial/install-mongodb-on-ubuntu/
 
-Update packages to have Mongo
+Note: Local instance is not required for tutorial.
+
+Update system packages to have Mongo
 ```sh
 curl -fsSL https://www.mongodb.org/static/pgp/server-8.0.asc | \
    sudo gpg -o /usr/share/keyrings/mongodb-server-8.0.gpg \
@@ -109,6 +111,11 @@ sudo apt-get install -y mongodb-org
 ```sh
 sudo systemctl start mongod
 ```
+### 4.3: Connect (Meteor Tutorial Only)
+Your embedded MongoDB is running in port `3001`.
+> Note: you may not be able to do this until the project is partially done.
+1) Open form (Advanced Connection Settings if using the VSCode extension)
+2) Replace with `mongodb://localhost:3001`
 
 ## 5.0: Git
 ### 5.1: Install Git
