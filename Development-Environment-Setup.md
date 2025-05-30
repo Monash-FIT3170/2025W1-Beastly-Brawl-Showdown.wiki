@@ -281,14 +281,48 @@ Dev containers improve the usability of Docker as the entire environment require
 - Install all dependencies marked in `package.json`: `meteor npm install`
 
 
+
 # SETUP FOR NEW RUNNING ENVIRONMENT:
+## Start Database
+Note: This requires a [local Mongo Instance](https://github.com/Monash-FIT3170/2025W1-Beastly-Brawl-Showdown/wiki/Development-Environment-Setup#40-mongodb)
 
-cd to cd code/beastly-brawl-showdown
+This only needs to be run on reboot.
 
-Follow all steps [from this website](https://www.mongodb.com/docs/manual/tutorial/install-mongodb-on-ubuntu/) in the "Install MongoDB Community Edition" tab from step 1- 4
+```sh
+cd ./code
+sh start_db.sh
+```
+## Start Game Server
+Note: This requires [Download typescript and ts-node](https://typestrong.org/ts-node/docs/installation/) if you haven't already
 
-[Download typescript and ts-node](https://typestrong.org/ts-node/docs/installation/) if you haven't already
+Open a new terminal for this.
 
+```sh
+cd ./code/game-server-v2
+ts-node main.ts
+```
+
+### Missing Packages?
+```sh
+npm install
+```
+
+## Start Front End
+Note: This requires Meteor
+
+Open a new terminal for this.
+
+```sh
+cd to ./code/beastly-brawl-showdown
+sh run.sh
+```
+
+### Missing Packages?
+```sh
+meteor npm install
+```
+
+## Help 
 **IF YOU ARE GETTING THIS ERROR:**
 
 ![image](https://github.com/user-attachments/assets/9bd2d946-0071-4b67-bd97-cefbf74fde51)
