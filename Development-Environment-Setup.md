@@ -308,7 +308,7 @@ npm install
 ```
 
 ## Start Front End
-Note: This requires Meteor
+Note: This requires [Meteor](https://github.com/Monash-FIT3170/2025W1-Beastly-Brawl-Showdown/wiki/Development-Environment-Setup#30-meteor)
 
 Open a new terminal for this.
 
