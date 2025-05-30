@@ -172,6 +172,13 @@ A simple docker tutorial that gets people comfortable with the absolute basics o
 ### 6.1 Installing Docker
 First make sure that your WSL system is up to date, then install Docker.
 > This tutorial will be installing Docker without Docker desktop, as in initial testing it caused WSL to crash repeatedly
+
+Launch WSL
+```sh
+wsl ~
+```
+Once inside Ubuntu run the following to make sure Ubuntu is up to date
+
 ```sh
 # Update package info
 sudo apt update
@@ -180,6 +187,7 @@ sudo apt update
 # Install Docker
 sudo apt install docker.io -y
 ```
+> This may take a few minutes
 ### 6.2: Starting Docker
 Once Docker is installed, start it
 ```sh
