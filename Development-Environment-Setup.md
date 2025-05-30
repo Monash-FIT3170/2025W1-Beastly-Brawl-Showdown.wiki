@@ -204,8 +204,8 @@ sudo usermod -aG docker $USER
 ## Apply the new group without logging out
 newgrp docker
 ```
-### 6.3: Additional Docker setup
-(OPTIONAL) The following commands allow for the Docker service to be started automatically when wsl is launched
+### 6.3: Additional Docker setup (OPTIONAL)
+The following commands allow for the Docker service to be started automatically when wsl is launched
 ```sh
 nano ~/.bashrc
 ```
