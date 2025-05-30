@@ -217,6 +217,9 @@ if ! pgrep -x "dockerd" > /dev/null; then
   sudo service docker start > /dev/null
 fi
 ```
+Ctrl + s to save
+Ctrl + x to exit
+
 ### 6.4: Verifying installation + useful commands
 Time to test if your Docker installation works by running a test image
 ```sh
