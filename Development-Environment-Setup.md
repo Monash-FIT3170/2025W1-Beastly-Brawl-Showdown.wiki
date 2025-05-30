@@ -85,11 +85,30 @@ curl https://install.meteor.com/ | sh
 Install the extension in your editor of choice
 - VSCode ID: `mongodb.mongodb-vscode`
 
-### 4.2: Connect
-Your embedded MongoDB is running in port `3001`.
-> Note: you may not be able to do this untill the project is partially done.
-1) Open form (Advanced Connection Settings)
-2) Replace with `mongodb://localhost:3001`
+### 4.2: Install DB Locally
+> Adapted from: https://www.mongodb.com/docs/manual/tutorial/install-mongodb-on-ubuntu/
+
+Update packages to have Mongo
+```sh
+curl -fsSL https://www.mongodb.org/static/pgp/server-8.0.asc | \
+   sudo gpg -o /usr/share/keyrings/mongodb-server-8.0.gpg \
+   --dearmor
+```
+```sh
+echo "deb [ arch=amd64,arm64 signed-by=/usr/share/keyrings/mongodb-server-8.0.gpg ] https://repo.mongodb.org/apt/ubuntu noble/mongodb-org/8.0 multiverse" | sudo tee /etc/apt/sources.list.d/mongodb-org-8.0.list
+```
+```sh
+sudo apt-get update
+```
+
+Install
+```sh
+sudo apt-get install -y mongodb-org
+```
+### 4.2 Verify that it works
+```sh
+sudo systemctl start mongod
+```
 
 ## 5.0: Git
 ### 5.1: Install Git
