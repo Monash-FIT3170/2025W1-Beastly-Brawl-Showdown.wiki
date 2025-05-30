@@ -274,6 +274,8 @@ Dev containers improve the usability of Docker as the entire environment require
 
 >At the time of this tutorial, a Dev Container tutorial is in the works, but has so far been unsuccessful.
 
+**Docker tutorial is continued on Learning page**
+
 # Quick Resources
 - Basic Commands: https://learn.microsoft.com/en-us/windows/wsl/basic-commands
 - Forgot Your Password? https://learn.microsoft.com/en-us/windows/wsl/setup/environment#set-up-your-linux-username-and-password
