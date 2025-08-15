@@ -285,10 +285,10 @@ Dev containers improve the usability of Docker as the entire environment require
 
 
 # SETUP FOR NEW RUNNING ENVIRONMENT:
-## Start Database
+## Start Program
 Note: This requires a [local Mongo Instance](https://github.com/Monash-FIT3170/2025W1-Beastly-Brawl-Showdown/wiki/Development-Environment-Setup#40-mongodb)
 
-This only needs to be run on reboot.
+Use this to launch program. This script runs three separate scripts that are required for the program to function. Starts the database, the server and the front end.
 
 ```sh
 cd ./code
