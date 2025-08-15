@@ -292,31 +292,7 @@ This only needs to be run on reboot.
 
 ```sh
 cd ./code
-sh start_db.sh
-```
-## Start Game Server
-Note: This requires [Download typescript and ts-node](https://typestrong.org/ts-node/docs/installation/) if you haven't already
-
-Open a new terminal for this.
-
-```sh
-cd ./code/game-server-v2
-ts-node main.ts
-```
-
-### Missing Packages?
-```sh
-npm install
-```
-
-## Start Front End
-Note: This requires [Meteor](https://github.com/Monash-FIT3170/2025W1-Beastly-Brawl-Showdown/wiki/Development-Environment-Setup#30-meteor)
-
-Open a new terminal for this.
-
-```sh
-cd to ./code/beastly-brawl-showdown
-sh run.sh
+sh launcher.sh
 ```
 
 ### Missing Packages?
@@ -338,14 +314,3 @@ meteor npm install
 cd code/beastly-brawl (if not already)
 
 npm install *INSERT PACKAGE HERE* (express, socket.io, whatever you are missing)
-
-In one terminal, run:
-cd code
-sh start_db.sh
-and to start the server
-cd code/game-server-v2
-ts-node main.ts
-
-in another terminal
-cd to code/beastly-brawl-showdown
-sh run.sh to run the application
