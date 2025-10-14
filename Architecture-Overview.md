@@ -1,5 +1,6 @@
 # Services
 <img width="720" alt="hl-network" src="https://github.com/user-attachments/assets/a51cbd8e-05c8-446f-b5ea-7d30d2a41837" />
+
 > Game Server
 - Responsible for server sided logic
   - Auth
