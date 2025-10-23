@@ -1,8 +1,7 @@
 # Beastly Brawl Showdown - Wiki Home
 
-[[/placeholder_assets/Justaway.gif|PLACEHOLDER_IMAGE]]
-
-> DESCRIPTION/BLURB HERE
+> Test it out at: **https://two025w1-beastly-brawl-showdown-frontend.onrender.com/**
+> Note: it may take upwards on 5-10 mins to provision the servers
 
 # Credits
 * Jamie Kaltzis - jkal0010@student.monash.edu
