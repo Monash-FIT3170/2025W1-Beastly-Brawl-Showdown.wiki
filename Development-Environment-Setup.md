@@ -275,7 +275,6 @@ Dev containers improve the usability of Docker as the entire environment require
 - Basic Commands: https://learn.microsoft.com/en-us/windows/wsl/basic-commands
 - Forgot Your Password? https://learn.microsoft.com/en-us/windows/wsl/setup/environment#set-up-your-linux-username-and-password
 - Open VSCode in WSL `code .`
-- Install all dependencies marked in `package.json`: `meteor npm install`
 
 
 
@@ -290,22 +289,12 @@ cd ./code
 sh launcher.sh
 ```
 
-### Missing Packages?
-```sh
-meteor npm install
-```
+##Environment variables
+Front End
+<img width="1558" height="497" alt="image" src="https://github.com/user-attachments/assets/09a84fa9-cb9c-4e08-9ce1-6b6c4672f4be" />
 
-## Help 
-**IF YOU ARE GETTING THIS ERROR:**
+Game Server
+<img width="1561" height="548" alt="image" src="https://github.com/user-attachments/assets/fc432586-a0ab-42dd-99e0-91eef0df1685" />
 
-![image](https://github.com/user-attachments/assets/9bd2d946-0071-4b67-bd97-cefbf74fde51)
-
-cd code/beastly-brawl-showdown
-
-meteor npm install
-
-**IF YOU ARE STILL GETTING ERRORS**
-
-cd code/beastly-brawl (if not already)
-
-npm install *INSERT PACKAGE HERE* (express, socket.io, whatever you are missing)
+Game Server Locator
+<img width="1532" height="351" alt="image" src="https://github.com/user-attachments/assets/24741d8c-63a5-43e9-a569-d3a6a43b9d29" />
