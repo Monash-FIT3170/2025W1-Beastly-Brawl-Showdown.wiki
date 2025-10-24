@@ -69,15 +69,10 @@ Get the stable LTS (22.14.0 as of 23/02/2025)
 ```sh
 nvm install --lts
 ```
-## 3.0 Meteor
-Install Meteor
+## 3.0 Vite
+Ensure that your system is compatible with Vite. It will be installed later via
 ```sh
-npx meteor
-```
-
-> If the above doesn't work:
-```sh
-curl https://install.meteor.com/ | sh
+npm install
 ```
 
 ## 4.0: MongoDB
