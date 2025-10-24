@@ -106,11 +106,6 @@ sudo apt-get install -y mongodb-org
 ```sh
 sudo systemctl start mongod
 ```
-### 4.3: Connect (Meteor Tutorial Only)
-Your embedded MongoDB is running in port `3001`.
-> Note: you may not be able to do this until the project is partially done.
-1) Open form (Advanced Connection Settings if using the VSCode extension)
-2) Replace with `mongodb://localhost:3001`
 
 ## 5.0: Git
 ### 5.1: Install Git
